@@ -1,0 +1,29 @@
+.featuresCnt {
+  padding: 1rem;
+  border: 1px solid #6af0ff;
+  border-radius: 10px;
+  background-color: #0d2837;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.icon{
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+  background-color: #009eb0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size:1.5rem;
+}
+.content{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.content > p{
+  color:#b8b8b8;
+}

@@ -1,0 +1,299 @@
+
+.checkoutPage {
+  min-height: 100vh;
+  background: #081923;
+  color: #ffffff;
+  padding: 45px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.checkoutContainer {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.backButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  color: #a7b8c4;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+.backButton:hover {
+  color: #70fcfd;
+}
+
+.header {
+  margin-bottom: 35px;
+}
+
+.header span,
+.smallLabel {
+  color: #70fcfd;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.header h1 {
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.header p {
+  color: #91a3af;
+  font-size: 14px;
+}
+
+.checkoutGrid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.leftSection,
+.rightSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.planCard,
+.dateCard,
+.summaryCard,
+.noticeCard {
+  background: #102632;
+  border: 1px solid #203c49;
+  border-radius: 14px;
+  padding: 25px;
+}
+
+.planTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.planTop h2 {
+  font-size: 25px;
+  margin-top: 8px;
+}
+
+.checkIcon {
+  color: #70fcfd;
+  font-size: 23px;
+}
+
+.planPrice {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 25px 0;
+}
+
+.planPrice h3 {
+  font-size: 35px;
+  color: #70fcfd;
+}
+
+.planPrice span {
+  color: #91a3af;
+  font-size: 13px;
+}
+
+.planDivider,
+.summaryDivider {
+  height: 1px;
+  background: #29414d;
+  margin: 20px 0;
+}
+
+.planInfo,
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  font-size: 13px;
+}
+
+.planInfo span,
+.summaryRow span {
+  color: #91a3af;
+}
+
+.planInfo strong,
+.summaryRow strong {
+  font-weight: 500;
+}
+
+.dateCard h3,
+.summaryCard h2 {
+  font-size: 17px;
+  margin-bottom: 25px;
+}
+
+.dateInfo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dateIcon {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #173e49;
+  color: #70fcfd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dateInfo div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dateInfo span {
+  color: #91a3af;
+  font-size: 12px;
+}
+
+.dateInfo strong {
+  font-size: 14px;
+}
+
+.dateLine {
+  width: 1px;
+  height: 25px;
+  background: #41606d;
+  margin: 5px 0 5px 17px;
+}
+
+.credit {
+  color: #70fcfd;
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.totalRow span {
+  color: #c2d0d8;
+  font-size: 14px;
+}
+
+.totalRow h2 {
+  color: #70fcfd;
+  font-size: 25px;
+  margin: 0;
+}
+
+.paymentButton {
+  width: 100%;
+  padding: 15px;
+  background: #70fcfd;
+  color: #081923;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.paymentButton:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.secureText {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: #91a3af;
+  font-size: 11px;
+  margin-top: 18px;
+}
+
+.noticeCard {
+  border-color: #28515b;
+}
+
+.noticeCard h4 {
+  color: #70fcfd;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.noticeCard p {
+  color: #91a3af;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 8px;
+}
+
+.noticeCard strong {
+  color: #ffffff;
+}
+
+.centerMessage {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  background: #081923;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.centerMessage p {
+  color: #91a3af;
+}
+
+.centerMessage button {
+  background: #70fcfd;
+  color: #081923;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .checkoutPage {
+    padding: 30px 15px;
+  }
+
+  .header h1 {
+    font-size: 25px;
+  }
+
+  .checkoutGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .planCard,
+  .dateCard,
+  .summaryCard,
+  .noticeCard {
+    padding: 20px;
+  }
+}

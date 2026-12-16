@@ -1,0 +1,442 @@
+.Maincnt {
+  margin: 2rem 0;
+  padding: 1rem;
+  border: 1px solid #263b46;
+  background: #0b151b;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.headingCnt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #24343d;
+  padding: 1rem 0;
+}
+
+.headingLeft {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.iconCnt {
+  border: 1px solid #31515e;
+  background: #11232b;
+  color: #6af0ff;
+  border-radius: 10px;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.headingContent > h2 {
+  font-weight: 900;
+  font-size: 1.35rem;
+  color: #edf7f9;
+}
+
+.headingContent > p {
+  color: #7f929a;
+  font-size: 0.8rem;
+}
+
+.headingRight {
+  padding: 0.85rem 1rem;
+  border-radius: 9px;
+  border: 1px solid #39606d;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #061216;
+  background: linear-gradient(135deg, #6af0ff, #3bb8c9);
+  box-shadow: 0 5px 18px rgba(74, 207, 224, 0.16);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.headingRight:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 22px rgba(74, 207, 224, 0.24);
+}
+
+.keysCnt {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.keysCnt > h2 {
+  color: #b9d4db;
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.apiKeys {
+  border: 1px solid #263d47;
+  border-radius: 9px;
+  background: #101c22;
+  padding: 0.9rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.45rem 0;
+  transition: 0.2s ease;
+}
+
+.apiKeys:hover {
+  border-color: #365765;
+  background: #122129;
+}
+
+.apiKeys p {
+  color: #d6e2e5;
+  font-size: 0.9rem;
+}
+
+.deleteIcon {
+  padding: 0.5rem;
+  border: 1px solid #713f44;
+  border-radius: 8px;
+  background: #29191c;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s ease;
+}
+
+.deleteIcon:hover {
+  background: #3a1d21;
+  border-color: #a6535b;
+}
+
+.ApiQuotaSection {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background: #0e1a20;
+  border: 1px solid #263d47;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  gap: 18px;
+}
+
+.quotaHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.quotaLeft {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.quotaLeft p {
+  color: #d6e2e5;
+}
+
+.quotaRight > p {
+  color: #82969e;
+}
+
+.quotaRight > p > span {
+  color: #6af0ff;
+  font-weight: 700;
+}
+
+.rangeOuterDiv {
+  border: 1px solid #29424d;
+  background: #091217;
+  height: 22px;
+  width: 100%;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3bb8c9, #6af0ff);
+  box-shadow: 0 0 12px rgba(106, 240, 255, 0.2);
+}
+
+.quotaPara {
+  color: #71858e;
+  font-size: 0.8rem;
+}
+
+.confirmToast {
+  width: 320px;
+  padding: 1.25rem;
+  background: #081923;
+  border: 1px solid #263b44;
+  border-radius: 10px;
+  color: #eaf5f7;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.confirmToastHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.confirmToastTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.confirmToastSubtitle {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #8fa5ad;
+}
+
+.confirmToastInput {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #334951;
+  border-radius: 6px;
+  outline: none;
+  background: #0d222c;
+  color: #eaf5f7;
+  font-size: 0.85rem;
+}
+
+.confirmToastInput::placeholder {
+  color: #71858c;
+}
+
+.confirmToastInput:focus {
+  border-color: #6af0ff;
+}
+
+.confirmToastBtns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.confirmToastCreateBtn,
+.confirmToastCancelBtn {
+  padding: 0.55rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.confirmToastCreateBtn {
+  border: 1px solid #6af0ff;
+  background: #6af0ff;
+  color: #081923;
+}
+
+.confirmToastCreateBtn:hover {
+  background: #4edce8;
+}
+
+.confirmToastCancelBtn {
+  border: 1px solid #334951;
+  background: transparent;
+  color: #aebfc4;
+}
+
+.confirmToastCancelBtn:hover {
+  border-color: #60757d;
+  color: #eaf5f7;
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.keyModal {
+  width: 100%;
+  max-width: 460px;
+  padding: 2rem;
+  background: #0d202b;
+  border: 1px solid #29434f;
+  border-radius: 16px;
+  color: #eaf5f7;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: modalAppear 0.25s ease;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.keyModal h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #70fcfd;
+  margin: 0;
+}
+
+.keyModal h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.keyModal p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #a8bbc3;
+  margin: 0;
+}
+
+.generatedKey {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  background: #081923;
+  border: 1px solid #29434f;
+  border-radius: 9px;
+}
+
+.generatedKey span {
+  font-size: 0.85rem;
+  color: #70fcfd;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  line-height: 1.5;
+}
+
+.generatedKey button {
+  flex-shrink: 0;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #70fcfd;
+  border-radius: 6px;
+  background: transparent;
+  color: #70fcfd;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.generatedKey button:hover {
+  background: #70fcfd;
+  color: #081923;
+}
+
+.keyModal > button {
+  width: 100%;
+  padding: 0.85rem;
+  border: none;
+  border-radius: 8px;
+  background: #70fcfd;
+  color: #081923;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.keyModal > button:hover {
+  background: #4edfe5;
+}
+
+.keyModal > button:active {
+  transform: scale(0.98);
+}
+
+.confirmToastDeleteBtn,
+.confirmToastNoBtn {
+  padding: 0.55rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.confirmToastDeleteBtn {
+  border: 1px solid #e0525d;
+  background: #e0525d;
+  color: #fff;
+}
+
+.confirmToastDeleteBtn:hover {
+  background: #c93d49;
+  border-color: #c93d49;
+}
+
+.confirmToastNoBtn {
+  border: 1px solid #334951;
+  background: transparent;
+  color: #aebfc4;
+}
+
+.confirmToastNoBtn:hover {
+  border-color: #60757d;
+  color: #eaf5f7;
+}
+
+@media (max-width: 480px) {
+  .keyModal {
+    padding: 1.4rem;
+    gap: 1rem;
+  }
+
+  .keyModal h2 {
+    font-size: 1.2rem;
+  }
+
+  .generatedKey {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 767px) {
+  .headingCnt {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .headingRight {
+    justify-content: center;
+  }
+
+  .apiKeys {
+    padding: 0.8rem;
+  }
+
+  .ApiQuotaSection {
+    padding: 0.9rem;
+  }
+}

@@ -1,0 +1,289 @@
+
+.navbar {
+  width: 100%;
+  position: relative;
+  background: #081923;
+  border-bottom: 1px solid #263b46;
+  z-index: 100;
+}
+
+.navContainer {
+  width: min(100% - 8%, 1440px);
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.leftSection {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+  min-width: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logoIcon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: #70fcfd;
+  color: #081923;
+  border-radius: 10px;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.logoText {
+  color: #f0fbfc;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  border-radius: 8px;
+  color: #91a6af;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.navLink svg {
+  font-size: 16px;
+}
+
+.navLink:hover {
+  color: #eafafa;
+  background: #102832;
+}
+
+.activeLink {
+  color: #70fcfd;
+  background: #102c35;
+}
+
+.rightSection {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #183641;
+  border: 1px solid #31535d;
+  color: #70fcfd;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.username {
+  color: #dce9ec;
+  font-size: 14px;
+  font-weight: 500;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logoutButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border: 1px solid #344b55;
+  border-radius: 8px;
+  background: transparent;
+  color: #c1d0d5;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.logoutButton svg {
+  font-size: 15px;
+}
+
+.logoutButton:hover {
+  color: #ff8c8c;
+  border-color: #754b50;
+  background: #241c22;
+}
+
+.logoutButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.authActions {
+  display: flex;
+  align-items: center;
+}
+
+.loginButton {
+  padding: 10px 17px;
+  border-radius: 8px;
+  color: #c3d4d9;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.loginButton:hover {
+  color: #70fcfd;
+  background: #102832;
+}
+
+.menuButton {
+  display: none;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #344b55;
+  border-radius: 8px;
+  background: transparent;
+  color: #eafafa;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+@media (max-width: 850px) {
+  .navContainer {
+    width: 90%;
+    min-height: 70px;
+  }
+
+  .leftSection {
+    gap: 1.5rem;
+  }
+
+  .navLinks {
+    gap: 2px;
+  }
+
+  .navLink {
+    padding: 9px;
+    font-size: 13px;
+  }
+
+  .rightSection {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 650px) {
+  .navContainer {
+    min-height: 68px;
+  }
+
+  .leftSection {
+    gap: 0;
+  }
+
+  .logoText {
+    font-size: 21px;
+  }
+
+  .menuButton {
+    display: flex;
+  }
+
+  .navLinks {
+    display: none;
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    width: 100%;
+    padding: 12px 5%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    background: #081923;
+    border-bottom: 1px solid #263b46;
+  }
+
+  .navLinksOpen {
+    display: flex;
+  }
+
+  .navLink {
+    padding: 13px;
+    font-size: 14px;
+  }
+
+  .rightSection {
+    gap: 12px;
+  }
+
+  .userInfo {
+    gap: 7px;
+  }
+
+  .username {
+    display: none;
+  }
+
+  .logoutButton {
+    padding: 9px;
+  }
+
+  .logoutButton span {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .navContainer {
+    width: 92%;
+  }
+
+  .rightSection {
+    gap: 8px;
+  }
+
+  .loginButton {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,1031 @@
+
+.mainCnt {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding: 1rem 0 3rem;
+  color: #eaf5f7;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.sectionHeading > div:first-child {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #6af0ff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.sectionHeading h2 {
+  margin: 0;
+  color: #f2fafb;
+  font-size: 1.9rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.sectionHeading p {
+  margin: 0.45rem 0 0;
+  color: #819aa1;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.currentPlanSection,
+.availablePlansSection {
+  width: 100%;
+}
+
+/* Current Plan */
+
+.currentPlanBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgba(106, 240, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(106, 240, 255, 0.06);
+  color: #6af0ff;
+  font-size: 0.88rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.currentPlanBadge svg {
+  font-size: 0.85rem;
+}
+
+.currentPlanCard {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.7fr) minmax(0, 1.3fr);
+  gap: 1.5rem;
+  width: 100%;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  background: #0c1e27;
+  border: 1px solid rgba(106, 240, 255, 0.2);
+  border-radius: 14px;
+}
+
+.currentPlanInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 0.5rem;
+}
+
+.planName {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.planName h3 {
+  margin: 0;
+  color: #f3fbfc;
+  font-size: 1.85rem;
+  font-weight: 700;
+}
+
+.activeStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #8eeef3;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.activeStatus > span {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #6af0ff;
+}
+
+.currentPlanPrice {
+  margin: 0.7rem 0 0;
+  color: #6af0ff;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.currentPlanDescription {
+  max-width: 360px;
+  margin: 0.55rem 0 0;
+  color: #80989f;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Usage */
+
+.usageGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.usageItem {
+  min-width: 0;
+  padding: 1rem;
+  background: #091a22;
+  border: 1px solid rgba(106, 240, 255, 0.12);
+  border-radius: 10px;
+}
+
+.usageTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.8rem;
+}
+
+.usageTop > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.usageTop span {
+  overflow: hidden;
+  color: #91a9af;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.usageTop strong {
+  color: #eefafb;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.usageTop > svg {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  color: #6af0ff;
+  font-size: 0.95rem;
+}
+
+.progressOuter {
+  width: 100%;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #19313a;
+}
+
+.progressFill {
+  height: 100%;
+  min-width: 2px;
+  border-radius: inherit;
+  background: #6af0ff;
+}
+
+.usageBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+}
+
+.usageBottom span {
+  color: #627b83;
+  font-size: 0.8rem;
+}
+
+/* Plans */
+
+.plansGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.planCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.35rem;
+  background: #0c1e27;
+  border: 1px solid rgba(106, 240, 255, 0.14);
+  border-radius: 14px;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.planCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(106, 240, 255, 0.35);
+}
+
+.selectedPlan {
+  border-color: rgba(106, 240, 255, 0.35);
+  background: #0d2029;
+}
+
+.premiumCard {
+  border-color: rgba(106, 240, 255, 0.38);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(106, 240, 255, 0.055) 0%,
+      #0d2029 30%
+    );
+}
+
+.planCardHeading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.planIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid rgba(106, 240, 255, 0.2);
+  border-radius: 9px;
+  background: rgba(106, 240, 255, 0.06);
+  color: #6af0ff;
+}
+
+.planIcon svg {
+  font-size: 0.95rem;
+}
+
+.planCardHeading h3 {
+  margin: 0;
+  color: #f0f9fa;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.currentLabel {
+  margin-left: auto;
+  padding: 0.3rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(106, 240, 255, 0.08);
+  color: #6af0ff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.popularBadge {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 999px;
+  background: #6af0ff;
+  color: #07171e;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.popularBadge svg {
+  font-size: 0.7rem;
+}
+
+.planPrice {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  margin-top: 1.35rem;
+}
+
+.planPrice strong {
+  color: #f4fbfc;
+  font-size: 1.9rem;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.planPrice span {
+  color: #738c94;
+  font-size: 0.85rem;
+}
+
+.planDescription {
+  min-height: 38px;
+  margin: 0.65rem 0 0;
+  color: #7e969d;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.planDivider {
+  width: 100%;
+  height: 1px;
+  margin: 1rem 0;
+  background: rgba(106, 240, 255, 0.1);
+}
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  flex: 1;
+}
+
+.featureItem {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.featureIcon {
+  color: #638991;
+  font-size: 0.82rem;
+}
+
+.featureItem span {
+  min-width: 0;
+  color: #9bb0b5;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.featureItem strong {
+  color: #e8f6f7;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.planButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 40px;
+  margin-top: 1.2rem;
+  padding: 0 1rem;
+  border: 1px solid rgba(106, 240, 255, 0.28);
+  border-radius: 8px;
+  background: transparent;
+  color: #6af0ff;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.planButton:not(:disabled):hover {
+  border-color: #6af0ff;
+  background: rgba(106, 240, 255, 0.06);
+}
+
+.planButton svg {
+  font-size: 0.8rem;
+}
+
+.disabledButton {
+  color: #607a82;
+  border-color: rgba(106, 240, 255, 0.1);
+  background: rgba(106, 240, 255, 0.025);
+  cursor: not-allowed;
+}
+
+.premiumButton {
+  border-color: #6af0ff;
+  background: #6af0ff;
+  color: #07171e;
+}
+
+.premiumButton:hover {
+  background: #86f3ff;
+}
+
+.redeemHint {
+  margin: 0.65rem 0 0;
+  color: #607a82;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+/* Referral */
+
+.referralSection {
+  width: 100%;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  background: #0b1b24;
+  border: 1px solid rgba(106, 240, 255, 0.18);
+  border-radius: 14px;
+}
+
+.referralSection > .sectionHeading {
+  align-items: center;
+}
+
+.referralIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 1px solid rgba(106, 240, 255, 0.2);
+  border-radius: 10px;
+  background: rgba(106, 240, 255, 0.06);
+  color: #6af0ff;
+}
+
+.referralIcon svg {
+  font-size: 1.1rem;
+}
+
+/* Referral Stats */
+
+.referralOverview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 1.25rem;
+}
+
+.referralStat {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+  padding: 1rem;
+  background: #0d2029;
+  border: 1px solid rgba(106, 240, 255, 0.11);
+  border-radius: 10px;
+}
+
+.statIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: rgba(106, 240, 255, 0.06);
+  color: #6af0ff;
+}
+
+.statIcon svg {
+  font-size: 0.95rem;
+}
+
+.referralStat p {
+  margin: 0 0 0.2rem;
+  color: #738b92;
+  font-size: 0.8rem;
+}
+
+.referralStat h3 {
+  margin: 0;
+  color: #f1fafb;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+/* Referral Code */
+
+.referralCodeCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 0.8rem;
+  padding: 1.15rem;
+  background: #0d2029;
+  border: 1px solid rgba(106, 240, 255, 0.11);
+  border-radius: 10px;
+}
+
+.referralCodeCard h3 {
+  margin: 0;
+  color: #eaf7f8;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.referralCodeCard p {
+  margin: 0.35rem 0 0;
+  color: #708990;
+  font-size: 0.85rem;
+}
+
+.codeCopyCnt {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.codeCopyCnt strong {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 0.85rem;
+  border: 1px dashed rgba(106, 240, 255, 0.3);
+  border-radius: 7px;
+  background: #081923;
+  color: #6af0ff;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+}
+
+.codeCopyCnt button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0 0.8rem;
+  border: 1px solid rgba(106, 240, 255, 0.2);
+  border-radius: 7px;
+  background: transparent;
+  color: #91a9af;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.codeCopyCnt button:hover {
+  color: #6af0ff;
+  border-color: rgba(106, 240, 255, 0.45);
+}
+
+.codeCopyCnt button svg {
+  font-size: 0.8rem;
+}
+
+/* Referral Rules */
+
+.referralRules {
+  margin-top: 1.5rem;
+}
+
+.referralRules > h3 {
+  margin: 0 0 0.8rem;
+  color: #c4d5d9;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.referralStep {
+  position: relative;
+  min-width: 0;
+  padding: 1rem;
+  background: #0d2029;
+  border: 1px solid rgba(106, 240, 255, 0.1);
+  border-radius: 10px;
+}
+
+.referralStep > span {
+  display: block;
+  margin-bottom: 0.8rem;
+  color: #6af0ff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.referralStep > svg {
+  margin-bottom: 0.65rem;
+  color: #718c94;
+  font-size: 0.95rem;
+}
+
+.referralStep h4 {
+  margin: 0 0 0.35rem;
+  color: #e8f5f6;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.referralStep p {
+  margin: 0;
+  color: #6d858c;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+/* Redemption */
+
+.redemptionSection {
+  margin-top: 1.5rem;
+}
+
+.redemptionHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.redemptionHeading h3 {
+  margin: 0;
+  color: #c5d5d9;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.redemptionHeading p {
+  margin: 0.3rem 0 0;
+  color: #6c858c;
+  font-size: 0.85rem;
+}
+
+.redemptionHeading > span {
+  color: #6af0ff;
+  font-size: 0.85rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.redemptionCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.redemptionCard {
+  min-width: 0;
+  padding: 1rem;
+  background: #0d2029;
+  border: 1px solid rgba(106, 240, 255, 0.1);
+  border-radius: 10px;
+}
+
+.redemptionTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.redemptionTop h4 {
+  margin: 0;
+  color: #e8f5f6;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.redemptionTop p {
+  margin: 0.3rem 0 0;
+  color: #6e878e;
+  font-size: 0.8rem;
+}
+
+.redemptionTop > svg {
+  flex-shrink: 0;
+  color: #6af0ff;
+  font-size: 0.95rem;
+}
+
+.redemptionProgress {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+}
+
+.redemptionProgressTrack {
+  flex: 1;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #19313a;
+}
+
+.redemptionProgressFill {
+  height: 100%;
+  border-radius: inherit;
+  background: #6af0ff;
+}
+
+.redemptionProgress > span {
+  min-width: 28px;
+  color: #6af0ff;
+  font-size: 0.78rem;
+  font-weight: 650;
+  text-align: right;
+}
+
+.redeemButton {
+  width: 100%;
+  min-height: 34px;
+  margin-top: 0.8rem;
+  padding: 0 0.75rem;
+  border: 1px solid rgba(106, 240, 255, 0.1);
+  border-radius: 7px;
+  background: rgba(106, 240, 255, 0.025);
+  color: #627b83;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: not-allowed;
+}
+
+/* Footer */
+
+.referralFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 1.25rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(106, 240, 255, 0.08);
+  color: #5f777e;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.referralFooter svg {
+  flex-shrink: 0;
+  color: #6af0ff;
+  font-size: 0.78rem;
+}
+
+/* Tablet */
+
+@media (max-width: 1050px) {
+  .currentPlanCard {
+    grid-template-columns: 1fr;
+  }
+
+  .currentPlanInfo {
+    padding: 0;
+  }
+
+  .currentPlanDescription {
+    max-width: none;
+  }
+
+  .plansGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .premiumCard {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Small Tablet */
+
+@media (max-width: 760px) {
+  .mainCnt {
+    gap: 2.5rem;
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .currentPlanBadge {
+    align-self: flex-start;
+  }
+
+  .plansGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .premiumCard {
+    grid-column: auto;
+  }
+
+  .referralOverview {
+    grid-template-columns: 1fr;
+  }
+
+  .stepsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .referralStep {
+    display: grid;
+    grid-template-columns: 35px 1fr;
+    column-gap: 0.8rem;
+  }
+
+  .referralStep > span {
+    grid-row: 1 / 4;
+    margin: 0;
+    padding-top: 0.1rem;
+  }
+
+  .referralStep > svg {
+    margin-bottom: 0.35rem;
+  }
+
+  .referralStep h4,
+  .referralStep p {
+    grid-column: 2;
+  }
+
+  .referralStep h4 {
+    grid-row: 2;
+  }
+
+  .referralStep p {
+    grid-row: 3;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 560px) {
+  .mainCnt {
+    gap: 2rem;
+    padding: 0.5rem 0 2rem;
+  }
+
+  .sectionHeading {
+    margin-bottom: 1rem;
+  }
+
+  .sectionHeading h2 {
+    font-size: 1.6rem;
+  }
+
+  .sectionHeading p {
+    font-size: 0.9rem;
+  }
+
+  .currentPlanCard {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .planName h3 {
+    font-size: 1.6rem;
+  }
+
+  .usageGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .usageItem {
+    padding: 0.9rem;
+  }
+
+  .usageTop span {
+    white-space: normal;
+  }
+
+  .planCard {
+    padding: 1.1rem;
+  }
+
+  .popularBadge {
+    position: static;
+    align-self: flex-start;
+    margin-bottom: 0.9rem;
+  }
+
+  .planCardHeading {
+    gap: 0.65rem;
+  }
+
+  .currentLabel {
+    margin-left: auto;
+  }
+
+  .featureItem {
+    grid-template-columns: 14px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .featureItem strong {
+    grid-column: 2;
+    margin-top: 0.15rem;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .referralSection {
+    padding: 1rem;
+  }
+
+  .referralCodeCard {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .codeCopyCnt {
+    width: 100%;
+  }
+
+  .codeCopyCnt strong {
+    flex: 1;
+  }
+
+  .redemptionHeading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .redemptionCards {
+    grid-template-columns: 1fr;
+  }
+
+  .referralFooter {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+@media (max-width: 380px) {
+  .usageBottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .codeCopyCnt {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .codeCopyCnt button {
+    width: 100%;
+  }
+
+  .currentLabel {
+    margin-left: 0;
+  }
+}
+
+
+.redeemButton:not(:disabled) {
+  border-color: #6af0ff;
+  background: rgba(106, 240, 255, 0.1);
+  color: #6af0ff;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.redeemButton:not(:disabled):hover {
+  background: rgba(106, 240, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+.redeemButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
