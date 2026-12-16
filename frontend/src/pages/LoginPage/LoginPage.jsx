@@ -286,7 +286,7 @@ export const AuthPage = () => {
   };
 
   const handleGoogleLogin = () => {
-    const googleURL = new URL("http://localhost:3001/auth/google");
+    const googleURL = new URL("https://emilink.onrender.com/auth/google");
 
     if (referralCode) {
       googleURL.searchParams.set("referralCode", referralCode);
