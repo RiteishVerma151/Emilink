@@ -6,8 +6,8 @@ import { generateState, generateCodeVerifier } from "arctic";
 
 const oauthCookieOptions = {
   httpOnly: true,
-  secure: false,
-  sameSite: "lax",
+  secure: true,
+  sameSite: "none",
   path: "/auth/google",
   maxAge: 10 * 60 * 1000,
 };
@@ -15,8 +15,8 @@ const oauthCookieOptions = {
 const clearOAuthCookies = (res) => {
   const options = {
     httpOnly: true,
-    secure: false,
-    sameSite: "lax",
+    secure: true,
+    sameSite: "none",
     path: "/auth/google",
   };
 
@@ -45,8 +45,8 @@ export const googleAuth = async (req, res) => {
     } else {
       res.clearCookie("google_referral_code", {
         httpOnly: true,
-        secure: false,
-        sameSite: "lax",
+        secure: true,
+        sameSite: "none",
         path: "/auth/google",
       });
     }
@@ -228,15 +228,15 @@ export const googleCallback = async (req, res) => {
 
     res.cookie("access_token", access_token, {
       httpOnly: true,
-      secure: false,
-      sameSite: "strict",
+      secure: true,
+      sameSite: "none",
       maxAge: 15 * 60 * 1000,
     });
 
     res.cookie("refresh_token", refresh_token, {
       httpOnly: true,
-      secure: false,
-      sameSite: "strict",
+      secure: true,
+      sameSite: "none",
       maxAge: 30 * 24 * 60 * 60 * 1000,
     });
 
