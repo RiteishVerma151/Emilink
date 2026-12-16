@@ -215,15 +215,15 @@ export const loginUser = async (req, res) => {
 
     res.cookie("access_token", access_token, {
       httpOnly: true,
-      secure: false,
-      sameSite: "strict",
+      secure: true,
+      sameSite: "none",
       maxAge: 15 * 60 * 1000,
     });
 
     res.cookie("refresh_token", refresh_token, {
       httpOnly: true,
-      secure: false,
-      sameSite: "strict",
+      secure: true,
+      sameSite: "none",
       maxAge: 30 * 24 * 60 * 60 * 1000,
     });
 
@@ -257,13 +257,13 @@ export const logoutUser = async (req, res) => {
 
     res.clearCookie("access_token", {
       httpOnly: true,
-      secure: false,
-      sameSite: "strict",
+      secure: true,
+      sameSite: "none",
     });
     res.clearCookie("refresh_token", {
       httpOnly: true,
-      secure: false,
-      sameSite: "strict",
+      secure: true,
+      sameSite: "none",
     });
 
     return res.status(200).send({
@@ -350,8 +350,8 @@ export const verifyRefreshToken = async (req, res) => {
 
     res.cookie("access_token", new_access_token, {
       httpOnly: true,
-      secure: false,
-      sameSite: "strict",
+      secure: true,
+      sameSite: "none",
       maxAge: 15 * 60 * 1000,
     });
 
@@ -359,8 +359,8 @@ export const verifyRefreshToken = async (req, res) => {
 
     res.cookie("refresh_token", new_refresh_token, {
       httpOnly: true,
-      secure: false,
-      sameSite: "strict",
+      secure: true,
+      sameSite: "none",
       maxAge: 30 * 24 * 60 * 60 * 1000,
     });
 
