@@ -328,6 +328,7 @@ export const verifyRazorpayPayment = async (req, res) => {
 
 export const handleRazorpayWebhook = async (req, res) => {
   try {
+    console.log("webhook triggered")
     const webhookSignature = req.headers["x-razorpay-signature"];
 
     if (!webhookSignature || !Buffer.isBuffer(req.body)) {
