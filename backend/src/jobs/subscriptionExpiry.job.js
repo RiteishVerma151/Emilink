@@ -32,7 +32,7 @@ export const startSubscriptionExpiry = () => {
   checkSubscriptionExpiry();
 
   cron.schedule(
-    "38 16 * * *",
+    "0 * * * *",
     () => {
       checkSubscriptionExpiry();
     },
