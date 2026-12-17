@@ -10,28 +10,20 @@ import {
 
 const getLocationFromIP = async (ipAddress) => {
   try {
-    if (!ipAddress || ipAddress === "Unknown") {
-      return {
-        country: "Unknown",
-        city: "Unknown",
-        region: "Unknown",
-      };
-    }
+    console.log("IP RECEIVED:", ipAddress);
 
     const response = await fetch(
-      `http://ip-api.com/json/${encodeURIComponent(ipAddress)}?fields=status,country,city,regionName`,
-      {
-        signal: AbortSignal.timeout(3000),
-      }
+      `http://ip-api.com/json/${encodeURIComponent(ipAddress)}?fields=status,message,country,city,regionName,query`
     );
-
-    if (!response.ok) {
-      throw new Error("Geolocation API failed");
-    }
 
     const data = await response.json();
 
+    console.log("IP API STATUS:", response.status);
+    console.log("IP API DATA:", data);
+
     if (data.status !== "success") {
+      console.log("GEOLOCATION FAILED:", data.message);
+
       return {
         country: "Unknown",
         city: "Unknown",
@@ -45,7 +37,7 @@ const getLocationFromIP = async (ipAddress) => {
       region: data.regionName || "Unknown",
     };
   } catch (error) {
-    console.log("IP Geolocation Error:", error.message);
+    console.log("GEOLOCATION ERROR:", error.message);
 
     return {
       country: "Unknown",
@@ -88,7 +80,7 @@ export const redirectToShortUrl = async (req, res) => {
       parser.getBrowser().name || "Unknown";
 
     const device =
-      parser.getDevice().type || "Desktop";
+      parser.getDevice().type || "Unknown";
 
     const referrer = req.headers.referer || "Direct";
 

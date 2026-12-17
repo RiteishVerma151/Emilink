@@ -35,7 +35,6 @@ const AnalyticsSchema = mongoose.Schema({
 
   device: {
     type: String,
-    enum: ["Desktop", "Mobile", "Tablet", "Bot", "Unknown"],
     default: "Unknown",
   },
 
