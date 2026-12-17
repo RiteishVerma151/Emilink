@@ -1,6 +1,8 @@
+
 import Url from "../models/Url.js";
 import Analytics from "../models/Analytics.js";
 import { UAParser } from "ua-parser-js";
+import { isbot } from "isbot";
 import argon2 from "argon2";
 
 import {
@@ -65,11 +67,15 @@ export const redirectToShortUrl = async (req, res) => {
     if (!url) {
       return res.status(404).send({
         success: false,
-        message: "ShortCode do not exists",
+        message: "ShortCode does not exist",
       });
     }
 
-    const parser = new UAParser(req.headers["user-agent"]);
+    const userAgent = req.headers["user-agent"] || "";
+
+    const parser = new UAParser(userAgent);
+
+    const isBotVisitor = isbot(userAgent);
 
     const operatingSystem = parser.getOS().name || "Unknown";
 
@@ -77,22 +83,27 @@ export const redirectToShortUrl = async (req, res) => {
 
     const deviceInfo = parser.getDevice();
 
-    const isBot = parser.getDevice().type === "bot";
+    const device = isBotVisitor
+      ? "Bot"
+      : deviceInfo.type || "Desktop";
 
-    const device = isBot ? "Bot" : deviceInfo.type || "Desktop";
-
-    console.log(parser.getDevice().type);
+    console.log("USER AGENT:", userAgent);
+    console.log("IS BOT:", isBotVisitor);
+    console.log("DEVICE:", device);
 
     const referrer = req.headers.referer || "Direct";
 
     const forwardedFor = req.headers["x-forwarded-for"];
 
-    const ipAddress = forwardedFor ? forwardedFor.split(",")[0].trim() : req.ip;
+    const ipAddress = forwardedFor
+      ? forwardedFor.split(",")[0].trim()
+      : req.ip;
 
     console.log("VISITOR IP:", ipAddress);
     console.log("FORWARDED FOR:", forwardedFor);
 
-    const { country, city, region } = await getLocationFromIP(ipAddress);
+    const { country, city, region } =
+      await getLocationFromIP(ipAddress);
 
     await Url.findByIdAndUpdate(url._id, {
       $inc: {
@@ -114,7 +125,9 @@ export const redirectToShortUrl = async (req, res) => {
     });
 
     if (url.isProtected === true) {
-      return res.redirect(`${process.env.FRONTEND_URL}/password/${shortCode}`);
+      return res.redirect(
+        `${process.env.FRONTEND_URL}/password/${shortCode}`,
+      );
     }
 
     return res.redirect(302, url.originalUrl);
@@ -146,7 +159,7 @@ export const verifyAndRedirect = async (req, res) => {
     if (!url) {
       return res.status(404).send({
         success: false,
-        message: "ShortCode do not exists",
+        message: "ShortCode does not exist",
       });
     }
 
@@ -157,7 +170,10 @@ export const verifyAndRedirect = async (req, res) => {
       });
     }
 
-    const isMatched = await argon2.verify(url.password, password);
+    const isMatched = await argon2.verify(
+      url.password,
+      password,
+    );
 
     if (!isMatched) {
       return res.status(400).send({
