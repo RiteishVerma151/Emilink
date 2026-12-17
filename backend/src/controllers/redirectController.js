@@ -1,7 +1,8 @@
 import Url from "../models/Url.js";
 import Analytics from "../models/Analytics.js";
-import UAParser from "ua-parser-js";
+import { UAParser } from "ua-parser-js";
 import argon2 from "argon2";
+
 import {
   redirectUrlSchema,
   verifyAndRedirectSchema,
@@ -21,7 +22,7 @@ const getLocationFromIP = async (ipAddress) => {
       `http://ip-api.com/json/${encodeURIComponent(ipAddress)}?fields=status,country,city,regionName`,
       {
         signal: AbortSignal.timeout(3000),
-      },
+      }
     );
 
     if (!response.ok) {
@@ -76,16 +77,22 @@ export const redirectToShortUrl = async (req, res) => {
       });
     }
 
-    const parser = new UAParser(req.headers["user-agent"]);
+    const parser = new UAParser(
+      req.headers["user-agent"]
+    );
 
-    const operatingSystem = parser.getOS().name || "Unknown";
-    const browser = parser.getBrowser().name || "Unknown";
-    const device = parser.getDevice().type || "Desktop";
+    const operatingSystem =
+      parser.getOS().name || "Unknown";
+
+    const browser =
+      parser.getBrowser().name || "Unknown";
+
+    const device =
+      parser.getDevice().type || "Desktop";
 
     const referrer = req.headers.referer || "Direct";
 
     const ipAddress = req.ip || "Unknown";
-    console.log(ipAddress)
 
     const { country, city, region } =
       await getLocationFromIP(ipAddress);
@@ -111,7 +118,7 @@ export const redirectToShortUrl = async (req, res) => {
 
     if (url.isProtected === true) {
       return res.redirect(
-        `${process.env.FRONTEND_URL}/password/${shortCode}`,
+        `${process.env.FRONTEND_URL}/password/${shortCode}`
       );
     }
 
@@ -157,7 +164,7 @@ export const verifyAndRedirect = async (req, res) => {
 
     const isMatched = await argon2.verify(
       url.password,
-      password,
+      password
     );
 
     if (!isMatched) {
