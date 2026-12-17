@@ -79,10 +79,12 @@ export const redirectToShortUrl = async (req, res) => {
 
     const referrer = req.headers.referer || "Direct";
 
-    const ipAddress = req.ip || "Unknown";
+    const forwardedFor = req.headers["x-forwarded-for"];
+
+    const ipAddress = forwardedFor ? forwardedFor.split(",")[0].trim() : req.ip;
 
     console.log("VISITOR IP:", ipAddress);
-    console.log("FORWARDED FOR:", req.headers["x-forwarded-for"]);
+    console.log("FORWARDED FOR:", forwardedFor);
 
     const { country, city, region } = await getLocationFromIP(ipAddress);
 
