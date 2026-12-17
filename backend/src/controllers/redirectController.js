@@ -77,6 +77,8 @@ export const redirectToShortUrl = async (req, res) => {
 
     const device = parser.getDevice().type || "Unknown";
 
+    console.log(parser.getDevice().type())
+
     const referrer = req.headers.referer || "Direct";
 
     const forwardedFor = req.headers["x-forwarded-for"];
