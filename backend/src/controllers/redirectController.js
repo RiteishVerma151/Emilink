@@ -75,9 +75,11 @@ export const redirectToShortUrl = async (req, res) => {
 
     const browser = parser.getBrowser().name || "Unknown";
 
-    const device = parser.getDevice().type || "Unknown";
+    const isBot = parser.getDevice().type === "bot";
 
-    console.log(parser.getDevice().type)
+    const device = isBot ? "Bot" : deviceInfo.type || "Desktop";
+
+    console.log(parser.getDevice().type);
 
     const referrer = req.headers.referer || "Direct";
 
