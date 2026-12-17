@@ -1,11 +1,58 @@
-import { UAParser } from "ua-parser-js";
 import Url from "../models/Url.js";
+import Analytics from "../models/Analytics.js";
+import UAParser from "ua-parser-js";
+import argon2 from "argon2";
 import {
   redirectUrlSchema,
   verifyAndRedirectSchema,
 } from "../validators/redirectValidator.js";
-import argon2 from "argon2";
-import Analytics from "../models/Analytics.js";
+
+const getLocationFromIP = async (ipAddress) => {
+  try {
+    if (!ipAddress || ipAddress === "Unknown") {
+      return {
+        country: "Unknown",
+        city: "Unknown",
+        region: "Unknown",
+      };
+    }
+
+    const response = await fetch(
+      `http://ip-api.com/json/${encodeURIComponent(ipAddress)}?fields=status,country,city,regionName`,
+      {
+        signal: AbortSignal.timeout(3000),
+      },
+    );
+
+    if (!response.ok) {
+      throw new Error("Geolocation API failed");
+    }
+
+    const data = await response.json();
+
+    if (data.status !== "success") {
+      return {
+        country: "Unknown",
+        city: "Unknown",
+        region: "Unknown",
+      };
+    }
+
+    return {
+      country: data.country || "Unknown",
+      city: data.city || "Unknown",
+      region: data.regionName || "Unknown",
+    };
+  } catch (error) {
+    console.log("IP Geolocation Error:", error.message);
+
+    return {
+      country: "Unknown",
+      city: "Unknown",
+      region: "Unknown",
+    };
+  }
+};
 
 export const redirectToShortUrl = async (req, res) => {
   try {
@@ -30,23 +77,18 @@ export const redirectToShortUrl = async (req, res) => {
     }
 
     const parser = new UAParser(req.headers["user-agent"]);
+
     const operatingSystem = parser.getOS().name || "Unknown";
     const browser = parser.getBrowser().name || "Unknown";
     const device = parser.getDevice().type || "Desktop";
 
-    const userAgent = req.headers["user-agent"];
     const referrer = req.headers.referer || "Direct";
 
-    const ipAddress = req.ip;
+    const ipAddress = req.ip || "Unknown";
+    console.log(ipAddress)
 
-    const response = await fetch(
-      `http://ip-api.com/json/2401:4900:c11c:bc:79d6:e55e:ffef:c2c3`,
-    );
-    const data = await response.json();
-
-    const country = data.country || "Unknown";
-    const city = data.city || "Unknown";
-    const region = data.region || "Unknown";
+    const { country, city, region } =
+      await getLocationFromIP(ipAddress);
 
     await Url.findByIdAndUpdate(url._id, {
       $inc: {
@@ -54,8 +96,8 @@ export const redirectToShortUrl = async (req, res) => {
       },
     });
 
-    const analytics = await Analytics.create({
-      url,
+    await Analytics.create({
+      url: url._id,
       user: url.user,
       ipAddress,
       country,
@@ -68,13 +110,16 @@ export const redirectToShortUrl = async (req, res) => {
     });
 
     if (url.isProtected === true) {
-      return res.redirect(`${process.env.FRONTEND_URL}/password/${shortCode}`);
+      return res.redirect(
+        `${process.env.FRONTEND_URL}/password/${shortCode}`,
+      );
     }
 
     return res.redirect(302, url.originalUrl);
   } catch (error) {
     console.log(error);
-    res.status(500).send({
+
+    return res.status(500).send({
       success: false,
       message: "Internal Server Error",
     });
@@ -103,7 +148,17 @@ export const verifyAndRedirect = async (req, res) => {
       });
     }
 
-    const isMatched = await argon2.verify(url.password, password);
+    if (!url.isProtected || !url.password) {
+      return res.status(400).send({
+        success: false,
+        message: "This URL is not password protected",
+      });
+    }
+
+    const isMatched = await argon2.verify(
+      url.password,
+      password,
+    );
 
     if (!isMatched) {
       return res.status(400).send({
@@ -114,12 +169,13 @@ export const verifyAndRedirect = async (req, res) => {
 
     return res.status(200).send({
       success: true,
-      message: "verified password Successfull",
+      message: "Verified password successfully",
       originalUrl: url.originalUrl,
     });
   } catch (error) {
     console.log(error);
-    res.status(500).send({
+
+    return res.status(500).send({
       success: false,
       message: "Internal Server Error",
     });

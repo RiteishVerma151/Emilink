@@ -19,6 +19,8 @@ import { checkSubscriptionExpiryMiddleware } from "./src/middlewares/checkSubscr
 
 const app = express();
 
+app.set("trust proxy", 1);
+
 app.post(
   "/subscription/webhook",
   express.raw({ type: "application/json" }),
