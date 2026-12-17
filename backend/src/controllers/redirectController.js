@@ -13,7 +13,7 @@ const getLocationFromIP = async (ipAddress) => {
     console.log("IP RECEIVED:", ipAddress);
 
     const response = await fetch(
-      `http://ip-api.com/json/${encodeURIComponent(ipAddress)}?fields=status,message,country,city,regionName,query`
+      `http://ip-api.com/json/${encodeURIComponent(ipAddress)}?fields=status,message,country,city,regionName,query`,
     );
 
     const data = await response.json();
@@ -69,25 +69,22 @@ export const redirectToShortUrl = async (req, res) => {
       });
     }
 
-    const parser = new UAParser(
-      req.headers["user-agent"]
-    );
+    const parser = new UAParser(req.headers["user-agent"]);
 
-    const operatingSystem =
-      parser.getOS().name || "Unknown";
+    const operatingSystem = parser.getOS().name || "Unknown";
 
-    const browser =
-      parser.getBrowser().name || "Unknown";
+    const browser = parser.getBrowser().name || "Unknown";
 
-    const device =
-      parser.getDevice().type || "Unknown";
+    const device = parser.getDevice().type || "Unknown";
 
     const referrer = req.headers.referer || "Direct";
 
     const ipAddress = req.ip || "Unknown";
 
-    const { country, city, region } =
-      await getLocationFromIP(ipAddress);
+    console.log("VISITOR IP:", ipAddress);
+    console.log("FORWARDED FOR:", req.headers["x-forwarded-for"]);
+
+    const { country, city, region } = await getLocationFromIP(ipAddress);
 
     await Url.findByIdAndUpdate(url._id, {
       $inc: {
@@ -109,9 +106,7 @@ export const redirectToShortUrl = async (req, res) => {
     });
 
     if (url.isProtected === true) {
-      return res.redirect(
-        `${process.env.FRONTEND_URL}/password/${shortCode}`
-      );
+      return res.redirect(`${process.env.FRONTEND_URL}/password/${shortCode}`);
     }
 
     return res.redirect(302, url.originalUrl);
@@ -154,10 +149,7 @@ export const verifyAndRedirect = async (req, res) => {
       });
     }
 
-    const isMatched = await argon2.verify(
-      url.password,
-      password
-    );
+    const isMatched = await argon2.verify(url.password, password);
 
     if (!isMatched) {
       return res.status(400).send({
