@@ -75,6 +75,8 @@ export const redirectToShortUrl = async (req, res) => {
 
     const browser = parser.getBrowser().name || "Unknown";
 
+    const deviceInfo = parser.getDevice();
+
     const isBot = parser.getDevice().type === "bot";
 
     const device = isBot ? "Bot" : deviceInfo.type || "Desktop";
