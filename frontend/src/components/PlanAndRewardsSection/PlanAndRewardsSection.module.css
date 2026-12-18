@@ -1,11 +1,13 @@
 
 .mainCnt {
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 3rem;
   padding: 1rem 0 3rem;
   color: #eaf5f7;
+  box-sizing: border-box;
 }
 
 .sectionHeading {
@@ -47,6 +49,7 @@
 .currentPlanSection,
 .availablePlansSection {
   width: 100%;
+  min-width: 0;
 }
 
 /* Current Plan */
@@ -74,6 +77,7 @@
   grid-template-columns: minmax(240px, 0.7fr) minmax(0, 1.3fr);
   gap: 1.5rem;
   width: 100%;
+  min-width: 0;
   padding: 1.5rem;
   box-sizing: border-box;
   background: #0c1e27;
@@ -141,6 +145,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.85rem;
+  min-width: 0;
 }
 
 .usageItem {
@@ -223,6 +228,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   align-items: stretch;
+  min-width: 0;
 }
 
 .planCard {
@@ -251,18 +257,18 @@
 
 .premiumCard {
   border-color: rgba(106, 240, 255, 0.38);
-  background:
-    linear-gradient(
-      180deg,
-      rgba(106, 240, 255, 0.055) 0%,
-      #0d2029 30%
-    );
+  background: linear-gradient(
+    180deg,
+    rgba(106, 240, 255, 0.055) 0%,
+    #0d2029 30%
+  );
 }
 
 .planCardHeading {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  min-width: 0;
 }
 
 .planIcon {
@@ -448,6 +454,7 @@
 
 .referralSection {
   width: 100%;
+  min-width: 0;
   padding: 1.5rem;
   box-sizing: border-box;
   background: #0b1b24;
@@ -532,11 +539,17 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
+  min-width: 0;
   margin-top: 0.8rem;
   padding: 1.15rem;
   background: #0d2029;
   border: 1px solid rgba(106, 240, 255, 0.11);
   border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.referralCodeCard > div:first-child {
+  min-width: 0;
 }
 
 .referralCodeCard h3 {
@@ -550,26 +563,35 @@
   margin: 0.35rem 0 0;
   color: #708990;
   font-size: 0.85rem;
+  line-height: 1.5;
 }
 
 .codeCopyCnt {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .codeCopyCnt strong {
-  display: flex;
-  align-items: center;
+  display: block;
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
   min-height: 38px;
-  padding: 0 0.85rem;
+  padding: 0.6rem 0.85rem;
+  box-sizing: border-box;
   border: 1px dashed rgba(106, 240, 255, 0.3);
   border-radius: 7px;
   background: #081923;
   color: #6af0ff;
-  font-size: 0.95rem;
-  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  letter-spacing: normal;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .codeCopyCnt button {
@@ -578,6 +600,7 @@
   justify-content: center;
   gap: 0.4rem;
   min-height: 38px;
+  flex-shrink: 0;
   padding: 0 0.8rem;
   border: 1px solid rgba(106, 240, 255, 0.2);
   border-radius: 7px;
@@ -598,6 +621,7 @@
 
 .codeCopyCnt button svg {
   font-size: 0.8rem;
+  flex-shrink: 0;
 }
 
 /* Referral Rules */
@@ -775,6 +799,26 @@
   cursor: not-allowed;
 }
 
+.redeemButton:not(:disabled) {
+  border-color: #6af0ff;
+  background: rgba(106, 240, 255, 0.1);
+  color: #6af0ff;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.redeemButton:not(:disabled):hover {
+  background: rgba(106, 240, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+.redeemButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 /* Footer */
 
 .referralFooter {
@@ -856,7 +900,7 @@
 
   .referralStep {
     display: grid;
-    grid-template-columns: 35px 1fr;
+    grid-template-columns: 35px minmax(0, 1fr);
     column-gap: 0.8rem;
   }
 
@@ -960,17 +1004,31 @@
   }
 
   .referralCodeCard {
-    align-items: flex-start;
+    width: 100%;
+    min-width: 0;
+    align-items: stretch;
     flex-direction: column;
     gap: 0.9rem;
   }
 
   .codeCopyCnt {
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .codeCopyCnt strong {
-    flex: 1;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .codeCopyCnt button {
+    width: 100%;
   }
 
   .redemptionHeading {
@@ -988,44 +1046,44 @@
   }
 }
 
+/* Small Mobile */
+
 @media (max-width: 380px) {
+  .mainCnt {
+    gap: 1.75rem;
+  }
+
+  .sectionHeading h2 {
+    font-size: 1.4rem;
+  }
+
+  .currentPlanCard {
+    padding: 0.85rem;
+  }
+
+  .planName h3 {
+    font-size: 1.4rem;
+  }
+
   .usageBottom {
     align-items: flex-start;
     flex-direction: column;
     gap: 0.2rem;
   }
 
-  .codeCopyCnt {
-    align-items: stretch;
-    flex-direction: column;
+  .referralSection {
+    padding: 0.85rem;
   }
 
-  .codeCopyCnt button {
-    width: 100%;
+  .referralCodeCard {
+    padding: 0.85rem;
   }
 
   .currentLabel {
     margin-left: 0;
   }
-}
 
-
-.redeemButton:not(:disabled) {
-  border-color: #6af0ff;
-  background: rgba(106, 240, 255, 0.1);
-  color: #6af0ff;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
-}
-
-.redeemButton:not(:disabled):hover {
-  background: rgba(106, 240, 255, 0.18);
-  transform: translateY(-2px);
-}
-
-.redeemButton:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
+  .planPrice strong {
+    font-size: 1.7rem;
+  }
 }

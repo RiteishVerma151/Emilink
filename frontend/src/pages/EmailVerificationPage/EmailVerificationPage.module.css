@@ -1,16 +1,20 @@
+
 .mainCnt {
   width: 100%;
+  min-height: 100vh;
   min-height: 100dvh;
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 1.5rem;
 }
 
 .Cnt {
+  width: 100%;
   max-width: 500px;
-  min-width: 250px;
+  min-width: 0;
   border: 2px solid #6af0ff;
-  padding: 1.5rem;
+  padding: 2rem;
   border-radius: 10px;
   display: flex;
   flex-direction: column;
@@ -20,24 +24,29 @@
   gap: 1.5rem;
 }
 
-form {
+.Cnt h1 {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  text-align: center;
+}
+
+.Cnt form {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
 .inputCnt {
-  display: flex;
-  flex-direction: column;
+  width: 100%;
+  height: 55px;
   position: relative;
-  height: 50px;
   display: flex;
   flex-direction: column;
   justify-content: end;
 }
 
 .inputCnt > input {
-  width: 350px;
+  width: 100%;
   outline: none;
   border: none;
   border-bottom: 2px solid #6af0ff;
@@ -67,28 +76,81 @@ form {
   font-size: 0.8rem;
 }
 
+.resendEmail {
+  text-align: end;
+  color: #6af0ff;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: 0.2s ease;
+}
+
+.resendEmail:hover {
+  text-decoration: underline;
+}
+
 .verifyBtn {
   align-self: center;
   width: 100%;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   background: linear-gradient(#6af0ff, #000000);
   color: #fff;
   border-radius: 10px;
   border: 2px solid #6af0ff;
   cursor: pointer;
   padding: 1rem;
+  transition: 0.25s ease;
 }
 
-.resendEmail{
-    text-align: end;
-    color: #6af0ff;
-    cursor:pointer;
+.verifyBtn:hover:not(:disabled) {
+  box-shadow: 0 0 15px #6af0ff;
 }
 
+.verifyBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 
+/* Tablets */
+@media (max-width: 768px) {
+  .Cnt {
+    max-width: 450px;
+    padding: 1.8rem;
+  }
+}
 
-@media (max-width:425px){
-    .inputCnt > input{
-        width: 250px;
-    }
+/* Mobile */
+@media (max-width: 480px) {
+  .mainCnt {
+    padding: 1rem;
+  }
+
+  .Cnt {
+    padding: 1.5rem;
+    gap: 1.3rem;
+  }
+
+  .Cnt form {
+    gap: 1.4rem;
+  }
+
+  .verifyBtn {
+    font-size: 1rem;
+    padding: 0.85rem;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 350px) {
+  .Cnt {
+    padding: 1.2rem;
+  }
+
+  .Cnt h1 {
+    font-size: 1.35rem;
+  }
+
+  .verifyBtn {
+    font-size: 0.9rem;
+    padding: 0.75rem;
+  }
 }
